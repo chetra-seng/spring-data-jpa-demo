@@ -2,6 +2,7 @@ package com.chetraseng.springdatajpa.models;
 
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter
@@ -9,7 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 @Table(name = "students")
 @Entity
-@Builder
+@SuperBuilder // Fix inheritance builder issue: https://www.baeldung.com/lombok-builder-inheritance
 public class StudentModel extends IdBasedModel {
 
     @Column(name = "first_name", columnDefinition = "varchar(50)")
