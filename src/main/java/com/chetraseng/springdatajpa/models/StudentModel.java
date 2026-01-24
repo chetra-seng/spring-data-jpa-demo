@@ -1,10 +1,7 @@
 package com.chetraseng.springdatajpa.models;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
@@ -12,6 +9,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "students")
 @Entity
+@Builder
 public class StudentModel extends IdBasedModel {
 
     @Column(name = "first_name", columnDefinition = "varchar(50)")
@@ -22,4 +20,8 @@ public class StudentModel extends IdBasedModel {
 
     @Column(name = "email", columnDefinition = "varchar(150)", unique = true)
     private String email;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
+    private DepartmentModel department;
 }

@@ -1,8 +1,6 @@
 package com.chetraseng.springdatajpa.controllers;
 
-import com.chetraseng.springdatajpa.dto.NewStudentRequestDto;
-import com.chetraseng.springdatajpa.dto.StudentDto;
-import com.chetraseng.springdatajpa.dto.StudentListDto;
+import com.chetraseng.springdatajpa.dto.*;
 import com.chetraseng.springdatajpa.models.StudentModel;
 import com.chetraseng.springdatajpa.services.StudentService;
 import lombok.RequiredArgsConstructor;
@@ -21,8 +19,11 @@ public class StudentController {
     private final StudentService studentService;
 
     @GetMapping
-    public ResponseEntity<List<StudentListDto>> getStudents(){
-        return ResponseEntity.ok(studentService.getAllStudents());
+    public ResponseEntity<PaginationResponse<StudentListDto>> getStudents(Pagination pagination){
+        PaginationResponse<StudentListDto> response = new PaginationResponse<>();
+        response.setData(studentService.getAllStudents(pagination));
+        response.setPagination(pagination);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")

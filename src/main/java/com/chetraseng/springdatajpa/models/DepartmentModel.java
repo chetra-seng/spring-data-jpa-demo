@@ -1,10 +1,9 @@
 package com.chetraseng.springdatajpa.models;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
+import java.util.List;
 
 @Getter
 @Setter
@@ -12,7 +11,11 @@ import lombok.Setter;
 @AllArgsConstructor
 @Table(name = "departments")
 @Entity
+@Builder
 public class DepartmentModel extends IdBasedModel {
     @Column(name = "dep_name", columnDefinition = "varchar(100)")
     private String depName;
+
+//    @OneToMany(mappedBy = "department")
+//    private List<StudentModel> students;
 }
